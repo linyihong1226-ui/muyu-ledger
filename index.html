@@ -20,67 +20,48 @@
   <main class="stage">
     <section class="phone" aria-label="木鱼记账">
       <header class="topbar">
-        <div><p class="eyebrow">星期五 · 7月24日</p><h1>早上好，路先生</h1></div>
-        <button class="avatar" aria-label="账户">路</button>
+        <div><p class="eyebrow" id="page-kicker">星期六 · 7月25日</p><h1 id="page-title">早上好，路先生</h1></div>
+        <button class="avatar" data-tab-target="profile" aria-label="账户与设置">路</button>
       </header>
 
-      <section class="balance-card">
-        <div class="row subtle"><span>总资产</span><span>◉</span></div>
-        <p class="balance"><small>¥</small> 126,840.52</p>
-        <div class="row balance-foot"><span>● 本月结余</span><strong>+ ¥ 8,284.20</strong></div>
-        <div class="accounts"><span>招商银行 · 42,680</span><span>建设银行 · 73,520</span><span>＋</span></div>
-      </section>
-
-      <section class="block">
-        <div class="row section-head">
-          <div><p class="eyebrow">随手记</p><h2>消费后，轻点一下</h2></div>
-          <span class="badge">背面轻点</span>
-        </div>
-        <button class="scan-card" data-open="scan">
-          <span class="scan-icon">⌁</span>
-          <span><strong>识别当前屏幕</strong><small>自动识别金额、商家与分类</small></span>
-          <b>›</b>
-        </button>
-      </section>
-
-      <section class="block budget">
-        <div class="row section-head"><div><p class="eyebrow">七月预算</p><h2>还可以花 ¥ 3,412</h2></div><button>明细</button></div>
-        <div class="progress"><span></span></div>
-        <div class="row progress-copy"><span id="spent">已用 ¥ 281.30</span><span>预算 ¥ 9,200</span></div>
-      </section>
-
-      <section class="block transactions">
-        <div class="row section-head"><h2>最近账目</h2><button>查看全部</button></div>
-        <div id="transaction-list"></div>
-      </section>
+      <div id="screen" aria-live="polite"></div>
 
       <nav class="tabbar" aria-label="主导航">
-        <button class="active"><span>⌂</span><small>首页</small></button>
-        <button><span>≡</span><small>明细</small></button>
+        <button class="active" data-tab="home"><span>⌂</span><small>首页</small></button>
+        <button data-tab="detail"><span>≡</span><small>明细</small></button>
         <button class="add" data-open="manual"><span>＋</span><small>记一笔</small></button>
-        <button><span>⌁</span><small>统计</small></button>
-        <button><span>○</span><small>我的</small></button>
+        <button data-tab="stats"><span>⌁</span><small>统计</small></button>
+        <button data-tab="profile"><span>○</span><small>我的</small></button>
       </nav>
 
       <div class="backdrop" id="backdrop" hidden>
         <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
           <div class="handle"></div>
-          <div class="row sheet-head"><div><p class="eyebrow" id="sheet-kicker">已从屏幕识别</p><h2 id="sheet-title">请确认这笔消费</h2></div><button class="close" id="close">×</button></div>
-          <div class="recognition" id="recognition">✓ 已识别支付结果页，置信度 96%</div>
-          <label class="amount"><span>¥</span><input id="amount" inputmode="decimal" value="28.00" aria-label="金额"></label>
-          <label class="field"><span>商家 / 明细</span><input id="merchant" value="Manner Coffee"></label>
+          <div class="row sheet-head"><div><p class="eyebrow" id="sheet-kicker">快速记一笔</p><h2 id="sheet-title">今天花了多少？</h2></div><button class="close" id="close" aria-label="关闭">×</button></div>
+          <div class="recognition" id="recognition" hidden>✓ 已识别支付结果页，置信度 96%</div>
+          <div class="type-toggle" role="group" aria-label="收支类型">
+            <button class="selected" data-type="expense">支出</button><button data-type="income">收入</button>
+          </div>
+          <label class="amount"><span>¥</span><input id="amount" inputmode="decimal" placeholder="0.00" aria-label="金额"></label>
+          <label class="field"><span>商家 / 明细</span><input id="merchant" placeholder="例如：咖啡、工资"></label>
           <div class="field"><span>分类</span><div class="categories" id="categories"></div></div>
-          <div class="details"><span>招商银行</span><span>今天 09:42</span><span>支出</span></div>
+          <div class="form-grid">
+            <label class="field"><span>账户</span><select id="account"></select></label>
+            <label class="field"><span>日期</span><input id="date" type="date"></label>
+          </div>
           <button class="save" id="save">确认记账</button>
         </section>
       </div>
+
+      <div class="toast" id="toast" hidden></div>
+      <input id="backup-input" type="file" accept="application/json,.json" hidden>
     </section>
 
     <aside class="intro">
       <span>MUYU LEDGER</span>
       <h2>让每一笔消费，<br>都轻轻落下。</h2>
-      <p>为 iPhone 设计的个人记账系统。双击背面，自动识别，确认即完成。</p>
-      <div><span>屏幕智能识别</span><span>多账户资产</span><span>预算与趋势</span><span>Face ID 安全登录</span></div>
+      <p>当前为本机安全版。账目只保存在你的设备上，支持记账、账户、预算、统计和导出。</p>
+      <div><span>本机持久保存</span><span>多账户资产</span><span>预算与趋势</span><span>CSV 数据导出</span></div>
     </aside>
   </main>
   <script src="./app.js"></script>

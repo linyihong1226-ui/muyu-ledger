@@ -1,7 +1,7 @@
 {
   "name": "木鱼记账",
   "short_name": "木鱼记账",
-  "description": "为 iPhone 设计的极简个人记账系统",
+  "description": "为 iPhone 设计的极简个人记账系统，本机安全保存",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f1eb",
