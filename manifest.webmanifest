@@ -1,0 +1,11 @@
+{
+  "name": "木鱼记账",
+  "short_name": "木鱼记账",
+  "description": "为 iPhone 设计的极简个人记账系统",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1eb",
+  "theme_color": "#71877b",
+  "orientation": "portrait",
+  "icons": [{"src":"./app-icon.png","sizes":"512x512","type":"image/png"}]
+}

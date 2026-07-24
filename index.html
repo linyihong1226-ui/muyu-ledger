@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#71877b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="木鱼记账">
+  <meta name="description" content="为 iPhone 设计的极简个人记账系统">
+  <meta property="og:title" content="木鱼记账">
+  <meta property="og:description" content="让每一笔消费，都轻轻落下。">
+  <meta property="og:image" content="./og.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./app-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>木鱼记账</title>
+</head>
+<body>
+  <main class="stage">
+    <section class="phone" aria-label="木鱼记账">
+      <header class="topbar">
+        <div><p class="eyebrow">星期五 · 7月24日</p><h1>早上好，路先生</h1></div>
+        <button class="avatar" aria-label="账户">路</button>
+      </header>
+
+      <section class="balance-card">
+        <div class="row subtle"><span>总资产</span><span>◉</span></div>
+        <p class="balance"><small>¥</small> 126,840.52</p>
+        <div class="row balance-foot"><span>● 本月结余</span><strong>+ ¥ 8,284.20</strong></div>
+        <div class="accounts"><span>招商银行 · 42,680</span><span>建设银行 · 73,520</span><span>＋</span></div>
+      </section>
+
+      <section class="block">
+        <div class="row section-head">
+          <div><p class="eyebrow">随手记</p><h2>消费后，轻点一下</h2></div>
+          <span class="badge">背面轻点</span>
+        </div>
+        <button class="scan-card" data-open="scan">
+          <span class="scan-icon">⌁</span>
+          <span><strong>识别当前屏幕</strong><small>自动识别金额、商家与分类</small></span>
+          <b>›</b>
+        </button>
+      </section>
+
+      <section class="block budget">
+        <div class="row section-head"><div><p class="eyebrow">七月预算</p><h2>还可以花 ¥ 3,412</h2></div><button>明细</button></div>
+        <div class="progress"><span></span></div>
+        <div class="row progress-copy"><span id="spent">已用 ¥ 281.30</span><span>预算 ¥ 9,200</span></div>
+      </section>
+
+      <section class="block transactions">
+        <div class="row section-head"><h2>最近账目</h2><button>查看全部</button></div>
+        <div id="transaction-list"></div>
+      </section>
+
+      <nav class="tabbar" aria-label="主导航">
+        <button class="active"><span>⌂</span><small>首页</small></button>
+        <button><span>≡</span><small>明细</small></button>
+        <button class="add" data-open="manual"><span>＋</span><small>记一笔</small></button>
+        <button><span>⌁</span><small>统计</small></button>
+        <button><span>○</span><small>我的</small></button>
+      </nav>
+
+      <div class="backdrop" id="backdrop" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+          <div class="handle"></div>
+          <div class="row sheet-head"><div><p class="eyebrow" id="sheet-kicker">已从屏幕识别</p><h2 id="sheet-title">请确认这笔消费</h2></div><button class="close" id="close">×</button></div>
+          <div class="recognition" id="recognition">✓ 已识别支付结果页，置信度 96%</div>
+          <label class="amount"><span>¥</span><input id="amount" inputmode="decimal" value="28.00" aria-label="金额"></label>
+          <label class="field"><span>商家 / 明细</span><input id="merchant" value="Manner Coffee"></label>
+          <div class="field"><span>分类</span><div class="categories" id="categories"></div></div>
+          <div class="details"><span>招商银行</span><span>今天 09:42</span><span>支出</span></div>
+          <button class="save" id="save">确认记账</button>
+        </section>
+      </div>
+    </section>
+
+    <aside class="intro">
+      <span>MUYU LEDGER</span>
+      <h2>让每一笔消费，<br>都轻轻落下。</h2>
+      <p>为 iPhone 设计的个人记账系统。双击背面，自动识别，确认即完成。</p>
+      <div><span>屏幕智能识别</span><span>多账户资产</span><span>预算与趋势</span><span>Face ID 安全登录</span></div>
+    </aside>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
